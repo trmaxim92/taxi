@@ -29,8 +29,12 @@
         </li>
       <% end %>
     </ul>
-    <p class="cta-row">
-      <a class="btn btn-primary" href="<%= root_path %>#lead-form">Регистрация в Яндекс Такси</a>
-    </p>
+    <% unless local_assigns[:hide_cta] %>
+      <p class="cta-row">
+        <button type="button" class="btn btn-primary" data-action="click->registration-wizard#open">
+          Регистрация в Яндекс Такси
+        </button>
+      </p>
+    <% end %>
   </div>
 <% end %>

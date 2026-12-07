@@ -4,6 +4,7 @@ class FaqsController < ApplicationController
     [ "Тарифы и комиссии", "tarify" ],
     [ "Документы", "dokumenty" ],
     [ "Автомобиль", "avtomobil" ],
+    [ "Авто для такси", "avtomobili-dlya-taksi" ],
     [ "Выплаты", "vyplaty" ],
     [ "Яндекс Про", "yandex-pro" ],
     [ "Работа с парком", "park" ],

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_14_170002) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_07_090001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -116,6 +116,38 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_14_170002) do
     t.datetime "updated_at", null: false
     t.index ["code"], name: "index_courier_types_on_code", unique: true
     t.index ["slug"], name: "index_courier_types_on_slug", unique: true
+  end
+
+  create_table "driver_registrations", force: :cascade do |t|
+    t.string "employment_type", null: false
+    t.string "full_name", null: false
+    t.string "phone", null: false
+    t.string "city_name", null: false
+    t.bigint "city_id"
+    t.string "email"
+    t.string "tax_system"
+    t.string "inn"
+    t.text "address"
+    t.string "license_number"
+    t.date "license_issue_date"
+    t.date "license_expiry_date"
+    t.string "license_country", default: "rus", null: false
+    t.date "driving_experience_since"
+    t.string "status", default: "pending", null: false
+    t.string "contractor_profile_id"
+    t.text "error_message"
+    t.jsonb "request_payload", default: {}, null: false
+    t.jsonb "response_payload", default: {}, null: false
+    t.string "ip_address"
+    t.string "user_agent"
+    t.boolean "consent", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["city_id"], name: "index_driver_registrations_on_city_id"
+    t.index ["contractor_profile_id"], name: "index_driver_registrations_on_contractor_profile_id"
+    t.index ["created_at"], name: "index_driver_registrations_on_created_at"
+    t.index ["phone"], name: "index_driver_registrations_on_phone"
+    t.index ["status"], name: "index_driver_registrations_on_status"
   end
 
   create_table "faqs", force: :cascade do |t|
@@ -333,6 +365,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_14_170002) do
   add_foreign_key "city_courier_pages", "courier_types"
   add_foreign_key "city_courier_types", "cities"
   add_foreign_key "city_courier_types", "courier_types"
+  add_foreign_key "driver_registrations", "cities"
   add_foreign_key "leads", "cities"
   add_foreign_key "leads", "courier_types"
   add_foreign_key "referral_clicks", "cities"

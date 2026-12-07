@@ -29,8 +29,8 @@ Rails.application.routes.draw do
   get "rabota-cherez-park", to: "pages#show", defaults: { slug: "rabota-cherez-park" }, as: :rabota_cherez_park
   get "kontakty", to: "pages#show", defaults: { slug: "kontakty" }, as: :kontakty
 
-  get "avtomobili-dlya-taksi", to: redirect("/rabota-na-svoem-avto/", status: 301)
-  get "avtomobili-dlya-taksi/:slug", to: redirect("/rabota-na-svoem-avto/", status: 301)
+  get "avtomobili-dlya-taksi", to: "pages#show", defaults: { slug: "avtomobili-dlya-taksi" }, as: :avtomobili_dlya_taksi
+  get "avtomobili-dlya-taksi/:slug", to: redirect("/avtomobili-dlya-taksi/", status: 301)
 
   # Legacy courier URLs → taxi home / info pages
   get "rabota-v-yandex-eda", to: redirect("/", status: 301)
@@ -48,6 +48,7 @@ Rails.application.routes.draw do
   get "goroda/:slug", to: "cities#show", as: :gorod
 
   resources :leads, only: :create
+  post "registrations", to: "registrations#create", as: :registrations
   get "spasibo", to: "leads#thank_you", as: :thank_you
   get "go/register", to: "registrations#go", as: :go_register
 
@@ -68,6 +69,11 @@ Rails.application.routes.draw do
     end
     resources :courier_types, except: :show
     resources :leads, only: %i[index show edit update]
+    resources :driver_registrations, only: %i[index show] do
+      member do
+        post :reprocess
+      end
+    end
     resources :referral_links
     resources :reviews, except: :show
     resources :faqs, except: :show

@@ -15,6 +15,10 @@ module ApplicationHelper
     seo_meta[:robots] || "index,follow"
   end
 
+  def default_og_image_url
+    "#{request.base_url}/images/og-cover.jpg"
+  end
+
   def register_path_for(city: nil, courier_type: nil)
     self_register_href(city: city, courier_type: courier_type)
   end

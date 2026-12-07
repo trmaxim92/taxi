@@ -1,0 +1,30 @@
+<% heading = local_assigns.fetch(:heading, "Зарегистрируйтесь в Яндекс Такси") %>
+<% lead = local_assigns.fetch(:lead, "Укажите город, ФИО и телефон — мы создадим профиль водителя и подскажем, как начать работу в Яндекс Про.") %>
+
+<section class="section section-soft reg-cta" id="lead-form">
+  <div class="container reg-cta__grid">
+    <div class="reg-cta__copy">
+      <p class="eyebrow">Регистрация</p>
+      <h2><%= heading %></h2>
+      <p><%= lead %></p>
+      <div class="cta-row">
+        <button type="button"
+                class="btn btn-primary btn-lg"
+                data-action="click->registration-wizard#open">
+          Зарегистрироваться в Яндекс Такси
+        </button>
+        <% if park_phone.present? %>
+          <a class="btn btn-ghost btn-lg" href="<%= phone_href %>">Позвонить в парк</a>
+        <% end %>
+      </div>
+      <p class="muted">Регистрация занимает пару минут. Понадобятся только город, ФИО и номер телефона.</p>
+    </div>
+
+    <div class="reg-cta__contacts">
+      <%= render "shared/park_contacts", title: "Контакты таксопарка", hide_cta: true %>
+      <% unless park_contacts? %>
+        <p class="muted">Пройдите регистрацию — менеджер таксопарка свяжется с вами и ответит на вопросы.</p>
+      <% end %>
+    </div>
+  </div>
+</section>

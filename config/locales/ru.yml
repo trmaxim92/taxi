@@ -14,10 +14,21 @@ ru:
       city: Город
       page: Страница
       user: Пользователь
+      driver_registration: Регистрация водителя
     attributes:
       lead:
         name: Имя
         phone: Телефон
+        consent: Согласие
+      driver_registration:
+        employment_type: Тип сотрудничества
+        full_name: ФИО
+        phone: Телефон
+        city_name: Город
+        email: Email
+        tax_system: Налоговая система
+        inn: ИНН
+        address: Адрес регистрации
         consent: Согласие
       user:
         email: Email

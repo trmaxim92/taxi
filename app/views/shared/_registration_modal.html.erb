@@ -1,0 +1,244 @@
+<% cities = City.indexable.ordered %>
+<% employment_types = DriverRegistration::EMPLOYMENT_TYPES %>
+<% tax_systems = DriverRegistration::TAX_SYSTEMS %>
+
+<datalist id="registration-cities">
+  <% cities.each do |city| %>
+    <option value="<%= city.name %>"></option>
+  <% end %>
+</datalist>
+
+<div class="reg-modal" data-registration-wizard-target="modal" hidden>
+  <div class="reg-modal__backdrop" data-action="click->registration-wizard#close"></div>
+
+  <div class="reg-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="reg-modal-title">
+    <button type="button" class="reg-modal__close" aria-label="Закрыть" data-action="click->registration-wizard#close">×</button>
+
+    <header class="reg-modal__head">
+      <p class="eyebrow">Регистрация водителя</p>
+      <h2 id="reg-modal-title">Подключение к Яндекс Такси</h2>
+      <p class="reg-modal__lead">Три шага: выберите формат сотрудничества, укажите город, ФИО и телефон. Профиль создаётся в Яндекс Такси автоматически.</p>
+      <noscript><p class="reg-error">Для регистрации включите JavaScript или свяжитесь с таксопарком по телефону из шапки сайта.</p></noscript>
+      <div class="reg-progress" aria-hidden="true">
+        <span data-registration-wizard-target="progress"></span>
+      </div>
+      <ol class="reg-steps" aria-hidden="true">
+        <li data-registration-wizard-target="stepDot" data-step="1">Тип</li>
+        <li data-registration-wizard-target="stepDot" data-step="2">Данные</li>
+        <li data-registration-wizard-target="stepDot" data-step="3">Готово</li>
+      </ol>
+    </header>
+
+    <form action="<%= registrations_path %>"
+          method="post"
+          class="reg-form"
+          data-turbo="false"
+          data-registration-wizard-target="form"
+          data-action="submit->registration-wizard#submit">
+      <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+      <section data-registration-wizard-target="step" data-step="1">
+        <h3>Как вы будете сотрудничать с парком?</h3>
+        <div class="reg-types">
+          <% employment_types.each do |value, label| %>
+            <label class="reg-type">
+              <input type="radio"
+                     name="driver_registration[employment_type]"
+                     value="<%= value %>"
+                     data-registration-wizard-target="typeInput"
+                     data-action="change->registration-wizard#selectType">
+              <span class="reg-type__body">
+                <strong><%= label %></strong>
+                <small>
+                  <% if value == "park_employee" %>
+                    Оформление через таксопарк, помощь с документами.
+                  <% elsif value == "selfemployed" %>
+                    У вас есть или будет статус самозанятого.
+                  <% else %>
+                    Сотрудничество как индивидуальный предприниматель.
+                  <% end %>
+                </small>
+              </span>
+            </label>
+          <% end %>
+        </div>
+
+        <p class="reg-policy">Продолжая, вы подтверждаете, что ознакомились с
+          <a href="<%= privacy_path %>/" target="_blank" rel="noopener">политикой обработки персональных данных</a>
+          и <a href="<%= agreement_path %>/" target="_blank" rel="noopener">согласием на обработку</a>.</p>
+
+        <div class="reg-error" data-registration-wizard-target="error" hidden></div>
+
+        <div class="reg-nav">
+          <span></span>
+          <button type="button" class="btn btn-primary" data-action="click->registration-wizard#next">Продолжить</button>
+        </div>
+      </section>
+
+      <section data-registration-wizard-target="step" data-step="2" hidden>
+        <h3>Данные водителя</h3>
+        <div class="reg-grid">
+          <label class="reg-span-2">ФИО
+            <input type="text"
+                   name="driver_registration[full_name]"
+                   placeholder="Фамилия Имя Отчество"
+                   autocomplete="name"
+                   required
+                   data-registration-wizard-target="fullName">
+          </label>
+
+          <label>Телефон
+            <input type="tel"
+                   name="driver_registration[phone]"
+                   placeholder="+7 (999) 123-45-67"
+                   inputmode="tel"
+                   autocomplete="tel"
+                   required
+                   data-controller="phone-mask"
+                   data-action="input->phone-mask#format"
+                   data-registration-wizard-target="phone">
+          </label>
+
+          <label>Город
+            <input type="text"
+                   name="driver_registration[city_name]"
+                   list="registration-cities"
+                   placeholder="Начните вводить город"
+                   autocomplete="address-level2"
+                   required
+                   data-registration-wizard-target="city">
+          </label>
+        </div>
+
+        <div class="reg-license">
+          <h4>Водительское удостоверение</h4>
+          <div class="reg-grid">
+            <label>Серия и номер ВУ
+              <input type="text"
+                     name="driver_registration[license_number]"
+                     placeholder="Например, 9900 123456"
+                     required
+                     data-registration-wizard-target="licenseNumber">
+            </label>
+            <label>Стаж с
+              <input type="date"
+                     name="driver_registration[driving_experience_since]"
+                     required
+                     data-registration-wizard-target="experienceSince">
+            </label>
+            <label>Дата выдачи
+              <input type="date"
+                     name="driver_registration[license_issue_date]"
+                     required
+                     data-registration-wizard-target="licenseIssueDate">
+            </label>
+            <label>Действует до
+              <input type="date"
+                     name="driver_registration[license_expiry_date]"
+                     required
+                     data-registration-wizard-target="licenseExpiryDate">
+            </label>
+          </div>
+          <p class="reg-hint">Данные нужны Яндекс Такси для допуска к заказам. Проверьте их перед отправкой.</p>
+        </div>
+
+        <div class="reg-ip" data-registration-wizard-target="ipFields" hidden>
+          <h4>Данные для ИП</h4>
+          <div class="reg-grid">
+            <label>ИНН
+              <input type="text"
+                     name="driver_registration[inn]"
+                     inputmode="numeric"
+                     placeholder="10 или 12 цифр"
+                     data-registration-wizard-target="inn">
+            </label>
+            <label>Налоговая система
+              <select name="driver_registration[tax_system]" data-registration-wizard-target="taxSystem">
+                <option value="">Выберите</option>
+                <% tax_systems.each do |value, label| %>
+                  <option value="<%= value %>"><%= label %></option>
+                <% end %>
+              </select>
+            </label>
+            <label class="reg-span-2">Адрес регистрации
+              <input type="text"
+                     name="driver_registration[address]"
+                     placeholder="Город, улица, дом, квартира"
+                     autocomplete="street-address"
+                     data-registration-wizard-target="address">
+            </label>
+          </div>
+        </div>
+
+        <label class="reg-consent">
+          <input type="checkbox"
+                 name="driver_registration[consent]"
+                 value="1"
+                 required
+                 data-registration-wizard-target="consent">
+          <span>Я согласен на <a href="<%= privacy_path %>/" target="_blank" rel="noopener">обработку персональных данных</a>
+            и принимаю <a href="<%= agreement_path %>/" target="_blank" rel="noopener">условия согласия</a>.</span>
+        </label>
+
+        <div class="reg-error" data-registration-wizard-target="error" hidden></div>
+
+        <div class="reg-nav">
+          <button type="button" class="btn btn-ghost" data-action="click->registration-wizard#back">Назад</button>
+          <button type="button" class="btn btn-primary" data-action="click->registration-wizard#next">Продолжить</button>
+        </div>
+      </section>
+
+      <section data-registration-wizard-target="step" data-step="3" hidden>
+        <h3>Проверьте данные</h3>
+        <dl class="reg-summary" data-registration-wizard-target="summary"></dl>
+        <p class="reg-hint">После нажатия «Зарегистрироваться» мы создадим профиль водителя в Яндекс Такси. Обычно это занимает несколько секунд.</p>
+
+        <div class="reg-error" data-registration-wizard-target="submitError" hidden></div>
+
+        <div class="reg-nav">
+          <button type="button" class="btn btn-ghost" data-action="click->registration-wizard#back">Назад</button>
+          <button type="submit" class="btn btn-primary btn-lg" data-registration-wizard-target="submit">Зарегистрироваться</button>
+        </div>
+      </section>
+    </form>
+
+    <section class="reg-success" data-registration-wizard-target="step" data-step="4" hidden>
+      <div class="reg-success__icon" aria-hidden="true">✓</div>
+      <h3>Профиль создан</h3>
+      <p>Профиль водителя создан. Ниже — короткая инструкция, как начать работу и вывести деньги.</p>
+
+      <div class="reg-instructions">
+        <div>
+          <h4>Как войти в Яндекс Про</h4>
+          <ol>
+            <li>Установите приложение «Яндекс Про» на смартфон.</li>
+            <li>Войдите по номеру телефона, который указали при регистрации.</li>
+            <li>Если приложение попросит выбрать парк — выберите «Таксопарк Космо».</li>
+            <li>Следуйте подсказкам приложения и загрузите документы, если их попросят.</li>
+          </ol>
+        </div>
+        <div>
+          <h4>Как вывести деньги</h4>
+          <ol>
+            <li>Откройте в Яндекс Про раздел с доходом и кошельком.</li>
+            <li>Добавьте банковскую карту для выплат.</li>
+            <li>Нажмите «Вывести» и укажите сумму.</li>
+            <li>Учитывайте комиссию парка и банковскую комиссию при выводе.</li>
+          </ol>
+        </div>
+      </div>
+
+      <p class="reg-hint">
+        Нужна помощь?
+        <% if park_phone.present? %>
+          <a href="<%= phone_href %>">Позвоните в таксопарк</a> или напишите менеджеру.
+        <% else %>
+          Свяжитесь с таксопарком через контакты на сайте — менеджер поможет со входом и выплатами.
+        <% end %>
+      </p>
+
+      <div class="reg-nav">
+        <button type="button" class="btn btn-primary" data-action="click->registration-wizard#close">Готово</button>
+      </div>
+    </section>
+  </div>
+</div>

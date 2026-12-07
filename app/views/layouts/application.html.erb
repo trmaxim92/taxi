@@ -6,28 +6,42 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="<%= meta_description %>">
     <meta name="robots" content="<%= robots_meta_content %>">
+    <meta name="theme-color" content="#be1623">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="120x120">
     <link rel="apple-touch-icon" href="/favicon.svg">
     <link rel="canonical" href="<%= canonical_url %>">
+    <meta property="og:site_name" content="<%= site_name %>">
+    <meta property="og:locale" content="ru_RU">
     <meta property="og:title" content="<%= seo_meta[:og_title].presence || page_title %>">
     <meta property="og:description" content="<%= seo_meta[:og_description].presence || meta_description %>">
     <meta property="og:type" content="website">
     <meta property="og:url" content="<%= canonical_url %>">
-    <meta property="og:image" content="<%= seo_meta[:og_image].presence || "#{request.base_url}/images/hero-taxi.jpg" %>">
+    <meta property="og:image" content="<%= seo_meta[:og_image].presence || default_og_image_url %>">
+    <meta property="og:image:alt" content="<%= seo_meta[:og_title].presence || page_title %>">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="<%= seo_meta[:og_image].presence || "#{request.base_url}/images/hero-taxi.jpg" %>">
+    <meta name="twitter:title" content="<%= seo_meta[:og_title].presence || page_title %>">
+    <meta name="twitter:description" content="<%= seo_meta[:og_description].presence || meta_description %>">
+    <meta name="twitter:image" content="<%= seo_meta[:og_image].presence || default_og_image_url %>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+    <% if request.path == "/" %>
+      <link rel="preload" as="image" href="/images/hero-taxi.jpg">
+    <% end %>
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
-    <%= render "shared/schema", faqs: @faqs %>
-    <% metrika_id = SiteSetting.get("yandex_metrika_id", "") rescue "" %>
+    <%= render "shared/schema", faqs: @faqs, breadcrumbs: @breadcrumbs %>
+    <% metrika_id = (SiteSetting.get("yandex_metrika_id", "") rescue "").to_s.strip %>
     <% ga4_id = SiteSetting.get("ga4_id", "") rescue "" %>
-    <% if metrika_id.present? %>
+    <% if metrika_id.match?(/\A\d+\z/) %>
       <script>window.YANDEX_METRIKA_ID = <%= raw metrika_id.to_json %>;</script>
+      <script>
+        (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");
+        ym(<%= metrika_id %>, "init", { clickmap: true, trackLinks: true, accurateTrackBounce: true });
+      </script>
+      <noscript><div><img src="https://mc.yandex.ru/watch/<%= metrika_id %>" style="position:absolute; left:-9999px;" alt=""></div></noscript>
     <% end %>
     <% if ga4_id.present? %>
       <script async src="https://www.googletagmanager.com/gtag/js?id=<%= ga4_id %>"></script>
@@ -39,7 +53,7 @@
       </script>
     <% end %>
   </head>
-  <body class="theme-taxi">
+  <body class="theme-taxi" data-controller="registration-wizard">
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="<%= root_path %>">
@@ -54,7 +68,10 @@
           <a href="<%= o_kompanii_path %>/">О компании</a>
         </nav>
         <div class="header-actions">
-          <a class="btn btn-primary btn-sm" href="<%= root_path %>#lead-form">Подключиться</a>
+          <% if park_phone.present? %>
+            <a class="header-phone" href="<%= phone_href %>"><%= park_phone %></a>
+          <% end %>
+          <button type="button" class="btn btn-primary btn-sm" data-action="click->registration-wizard#open">Подключиться</button>
         </div>
       </div>
     </header>
@@ -77,9 +94,11 @@
             <a href="<%= o_kompanii_path %>/">О компании</a>
             <a href="<%= tarify_path %>/">Тарифы</a>
             <a href="<%= podklyuchenie_path %>/">Подключение</a>
+            <a href="<%= avtomobili_dlya_taksi_path %>/">Авто для такси</a>
             <a href="<%= trebovaniya_path %>/">Требования</a>
             <a href="<%= dokumenty_path %>/">Документы</a>
             <a href="<%= goroda_path %>/">Города</a>
+            <a href="<%= otzyvy_path %>/">Отзывы</a>
             <a href="<%= faq_path %>/">FAQ</a>
             <a href="<%= kontakty_path %>/">Контакты</a>
             <a href="<%= privacy_path %>/">Политика обработки персональных данных</a>
@@ -87,7 +106,7 @@
           </nav>
         </div>
 
-        <p class="footer-tagline">Таксопарк Космо — подключение водителей к заказам Яндекс Такси на собственных автомобилях.</p>
+        <p class="footer-tagline">Таксопарк Космо — подключение водителей к заказам Яндекс Такси на собственных автомобилях по всей России.</p>
 
         <% if park_contacts? %>
           <div class="footer-contacts">
@@ -103,7 +122,7 @@
           </div>
         <% end %>
         <p class="cta-row">
-          <a class="btn btn-primary btn-sm footer-register-link" href="<%= root_path %>#lead-form">Регистрация в Яндекс Такси</a>
+          <button type="button" class="btn btn-primary btn-sm footer-register-link" data-action="click->registration-wizard#open">Регистрация в Яндекс Такси</button>
         </p>
 
         <%= render "shared/legal_details" %>
@@ -114,5 +133,7 @@
         </p>
       </div>
     </footer>
+
+    <%= render "shared/registration_modal" %>
   </body>
 </html>

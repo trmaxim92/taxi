@@ -2,10 +2,13 @@
 <%= raw({
   "@context" => "https://schema.org",
   "@type" => "Organization",
-  "name" => (SiteSetting.get("legal_name", SiteSetting.get("site_name", "ООО «СкайСкейл»")) rescue "ООО «СкайСкейл»"),
-  "alternateName" => "Таксопарк Космо",
+  "name" => "Таксопарк Космо",
+  "alternateName" => "Космо",
+  "legalName" => (SiteSetting.get("legal_name", "") rescue ""),
   "url" => root_url,
-  "description" => "Таксопарк Космо — подключение водителей к заказам Яндекс Такси на собственных автомобилях.",
+  "logo" => "#{root_url}icon.png",
+  "description" => "Таксопарк Космо — подключение водителей к заказам Яндекс Такси на собственных автомобилях по всей России.",
+  "areaServed" => { "@type" => "Country", "name" => "Россия" },
   "telephone" => (SiteSetting.get("contact_phone", "") rescue ""),
   "email" => (SiteSetting.get("contact_email", "") rescue ""),
   "taxID" => (SiteSetting.get("legal_inn", "") rescue ""),
@@ -16,17 +19,18 @@
 <%= raw({
   "@context" => "https://schema.org",
   "@type" => "WebSite",
-  "name" => "Работа водителем в Яндекс Такси — Таксопарк Космо",
+  "name" => "Работа водителем в Яндекс Такси по всей России — Таксопарк Космо",
   "url" => root_url,
   "inLanguage" => "ru-RU"
 }.to_json) %>
 </script>
-<% if local_assigns[:breadcrumbs].present? %>
+<% crumbs = local_assigns[:breadcrumbs].presence || @breadcrumbs %>
+<% if crumbs.present? %>
 <script type="application/ld+json">
 <%= raw({
   "@context" => "https://schema.org",
   "@type" => "BreadcrumbList",
-  "itemListElement" => breadcrumbs.each_with_index.map { |crumb, index|
+  "itemListElement" => crumbs.each_with_index.map { |crumb, index|
     {
       "@type" => "ListItem",
       "position" => index + 1,

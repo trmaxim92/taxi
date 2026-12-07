@@ -1,6 +1,20 @@
-<h1>Настройка: <%= @site_setting.key %></h1>
-<%= form_with model: [:admin, @site_setting], class: "lead-form" do |f| %>
-  <label>Значение<%= f.text_area :value, rows: 4 %></label>
-  <label>Тип<%= f.select :value_type, %w[string integer float boolean json] %></label>
-  <%= f.submit "Сохранить", class: "btn btn-primary" %>
+<p class="admin-muted"><%= link_to "← Все настройки", admin_site_settings_path %></p>
+<h1>Настройка: <code><%= @site_setting.key %></code></h1>
+
+<% if @site_setting.key.start_with?("fleet_") %>
+  <div class="admin-card" style="margin-bottom:1rem;">
+    <strong>Интеграция Яндекс Fleet</strong>
+    <p class="admin-muted">Ключи выдаются в кабинете парка Fleet. Для boolean-настроек укажите тип <code>boolean</code> и значение <code>true</code> или <code>false</code>.</p>
+  </div>
 <% end %>
+
+<div class="admin-card">
+  <%= form_with model: [:admin, @site_setting], class: "lead-form" do |f| %>
+    <label>Значение<%= f.text_area :value, rows: 4 %></label>
+    <label>Тип<%= f.select :value_type, %w[string integer float boolean json] %></label>
+    <div class="admin-actions">
+      <%= f.submit "Сохранить", class: "btn btn-primary" %>
+      <%= link_to "Отмена", admin_site_settings_path, class: "btn btn-secondary" %>
+    </div>
+  <% end %>
+</div>

@@ -9,6 +9,8 @@ class RobotsController < ApplicationController
       Disallow: /go/
       Disallow: /leads
       Disallow: /users/
+      Disallow: /spasibo
+      Disallow: /select_city
 
       Sitemap: #{base}/sitemap.xml
     ROBOTS

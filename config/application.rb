@@ -26,7 +26,9 @@ module Eda
     config.i18n.available_locales = %i[ru en]
     config.middleware.use Rack::Attack
     require_relative "../app/middleware/redirect_middleware"
+    require_relative "../app/middleware/slash_normalization_middleware"
     config.middleware.insert_before 0, RedirectMiddleware
+    config.middleware.insert_after RedirectMiddleware, SlashNormalizationMiddleware
   end
 end
 

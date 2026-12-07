@@ -7,6 +7,7 @@ class SitemapsController < ApplicationController
     /dokumenty/
     /tarify/
     /rabota-na-svoem-avto/
+    /avtomobili-dlya-taksi/
     /usloviya-raboty/
     /yandex-pro/
     /rabota-cherez-park/
@@ -33,6 +34,11 @@ class SitemapsController < ApplicationController
     rabota-v-yandex-eda rabota-kurerom
   ].freeze
 
+  STATIC_PATH_SLUGS = {
+    "/" => "home",
+    "/goroda/" => "cities_index"
+  }.freeze
+
   def pages
     @entries = []
     seen = {}
@@ -45,7 +51,16 @@ class SitemapsController < ApplicationController
       @entries << { loc: loc, lastmod: lastmod }
     end
 
-    STATIC_PATHS.each { |path| add_entry.call(path, Time.current) }
+    pages_updated_at = Page.published.pluck(:slug, :updated_at).to_h
+    STATIC_PATHS.each do |path|
+      slug = STATIC_PATH_SLUGS[path] || path.delete_prefix("/").delete_suffix("/")
+      add_entry.call(path, pages_updated_at[slug])
+    end
+
+    if Review.published.exists?
+      add_entry.call("/otzyvy/", Review.published.maximum(:updated_at))
+    end
+
     Page.published.where.not(robots_meta: [ "noindex,follow", "noindex,nofollow" ]).find_each do |page|
       next if SKIP_PAGE_TYPES.include?(page.page_type)
       next if SKIP_PAGE_SLUGS.include?(page.slug)

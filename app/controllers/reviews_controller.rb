@@ -1,7 +1,11 @@
 class ReviewsController < ApplicationController
   def index
     @reviews = Review.published.ordered
-    @page = Page.find_by(page_type: "reviews", published: true)
-    set_seo_meta(@page, title: @page&.seo_title || "Отзывы о работе курьером", h1: @page&.h1 || "Отзывы")
+    set_seo_meta(
+      title: "Работа в Яндекс Такси: отзывы водителей — Таксопарк Космо",
+      description: "Отзывы водителей о работе в Яндекс Такси через Таксопарк Космо: подключение, документы, условия сотрудничества и выплаты.",
+      h1: "Отзывы о работе в Яндекс Такси",
+      robots: @reviews.any? ? "index,follow" : "noindex,follow"
+    )
   end
 end

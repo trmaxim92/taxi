@@ -1,10 +1,9 @@
 class BlogController < ApplicationController
   def index
-    @page = Page.find_by(page_type: "blog_index", published: true)
     set_seo_meta(
-      @page,
-      title: @page&.seo_title || "Блог — Park Dostavka",
-      description: "Информационный раздел о работе курьером. Статьи появятся в следующей версии.",
+      title: "Блог — Таксопарк Космо",
+      description: "Информационный раздел о работе в Яндекс Такси на собственном автомобиле. Материалы появятся позже.",
+      h1: "Блог",
       robots: "noindex,follow"
     )
   end

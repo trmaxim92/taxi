@@ -1,0 +1,43 @@
+<div class="admin-page-head">
+  <div>
+    <h1>Регистрации водителей</h1>
+    <p class="admin-muted">Профили, созданные через wizard на сайте и отправленные в Яндекс Fleet.</p>
+  </div>
+</div>
+
+<%= form_with url: admin_driver_registrations_path, method: :get, local: true, class: "admin-filters" do %>
+  <label>Поиск
+    <%= text_field_tag :q, params[:q], placeholder: "ФИО, телефон или город" %>
+  </label>
+  <label>Статус
+    <%= select_tag :status, options_for_select([ [ "Все", "" ], [ "Создан", "created" ], [ "Ошибка", "failed" ], [ "В обработке", "pending" ] ], params[:status]) %>
+  </label>
+  <%= submit_tag "Фильтровать", class: "btn btn-secondary btn-sm" %>
+  <% if params[:q].present? || params[:status].present? %>
+    <%= link_to "Сбросить", admin_driver_registrations_path, class: "btn btn-ghost btn-sm" %>
+  <% end %>
+<% end %>
+
+<% if @registrations.any? %>
+  <table class="admin-table">
+    <thead>
+      <tr><th>ФИО</th><th>Телефон</th><th>Город</th><th>Тип</th><th>Статус</th><th>Fleet ID</th><th>Дата</th></tr>
+    </thead>
+    <tbody>
+      <% @registrations.each do |registration| %>
+        <% badge = { "created" => "admin-badge--ok", "failed" => "admin-badge--error" }.fetch(registration.status, "admin-badge--warn") %>
+        <tr>
+          <td><%= link_to registration.full_name, admin_driver_registration_path(registration) %></td>
+          <td><%= registration.phone %></td>
+          <td><%= registration.city_name %></td>
+          <td><%= registration.employment_label %></td>
+          <td><span class="admin-badge <%= badge %>"><%= registration.status_label %></span></td>
+          <td class="admin-muted"><%= registration.contractor_profile_id.presence || "—" %></td>
+          <td><%= l(registration.created_at, format: :short) rescue registration.created_at %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <div class="admin-card admin-muted">Регистраций пока нет.</div>
+<% end %>

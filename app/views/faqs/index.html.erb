@@ -21,10 +21,6 @@
   </div>
 </section>
 
-<section class="section section-soft" id="lead-form">
-  <div class="container form-wrap form-wrap-taxi form-wrap-yandex">
-    <%= render "shared/yandex_register_form",
-          heading: "Остались вопросы?",
-          lead: "Можно сразу пройти регистрацию в Яндекс через форму ниже." %>
-  </div>
-</section>
+<%= render "shared/registration_cta",
+      heading: "Остались вопросы?",
+      lead: "Можно сразу зарегистрироваться: укажите город, ФИО и телефон — создадим профиль водителя и поможем со стартом." %>

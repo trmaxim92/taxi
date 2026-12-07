@@ -23,20 +23,20 @@ class CitiesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "shows published indexable city" do
-    get gorod_path(@city)
+    get "#{gorod_path(@city)}/"
     assert_response :success
     assert_select "h1", /УфеТесте/
     assert_select "title", /УфеТесте/
   end
 
   test "404 for unknown city" do
-    get "/goroda/no-such-city"
+    get "/goroda/no-such-city/"
     assert_response :not_found
   end
 
   test "404 for non-indexable city" do
     @city.update!(is_indexable: false)
-    get gorod_path(@city)
+    get "#{gorod_path(@city)}/"
     assert_response :not_found
   end
 end

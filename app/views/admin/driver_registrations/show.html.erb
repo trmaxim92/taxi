@@ -1,0 +1,48 @@
+<div class="admin-page-head">
+  <div>
+    <p class="admin-muted"><%= link_to "← Все регистрации", admin_driver_registrations_path %></p>
+    <h1><%= @registration.full_name %></h1>
+    <% badge = { "created" => "admin-badge--ok", "failed" => "admin-badge--error" }.fetch(@registration.status, "admin-badge--warn") %>
+    <span class="admin-badge <%= badge %>"><%= @registration.status_label %></span>
+  </div>
+  <% unless @registration.created? %>
+    <%= button_to "Повторить создание", reprocess_admin_driver_registration_path(@registration), method: :post, class: "btn btn-primary btn-sm" %>
+  <% end %>
+</div>
+
+<div class="admin-card">
+  <dl class="admin-dl">
+    <dt>Телефон</dt><dd><%= @registration.phone %></dd>
+    <dt>Город</dt><dd><%= @registration.city_name %></dd>
+    <dt>Тип сотрудничества</dt><dd><%= @registration.employment_label %></dd>
+    <dt>Водительское удостоверение</dt><dd><%= @registration.license_number.presence || "—" %></dd>
+    <dt>Выдано / действует до</dt>
+    <dd><%= [@registration.license_issue_date, @registration.license_expiry_date].compact.join(" — ").presence || "—" %></dd>
+    <dt>Стаж с</dt><dd><%= @registration.driving_experience_since || "—" %></dd>
+    <% if @registration.individual_entrepreneur? %>
+      <dt>ИНН</dt><dd><%= @registration.inn.presence || "—" %></dd>
+      <dt>Налоговая система</dt><dd><%= DriverRegistration::TAX_SYSTEMS[@registration.tax_system] || @registration.tax_system.presence || "—" %></dd>
+      <dt>Адрес регистрации</dt><dd><%= @registration.address.presence || "—" %></dd>
+    <% end %>
+    <dt>Fleet ID</dt><dd><%= @registration.contractor_profile_id.presence || "—" %></dd>
+    <dt>Создана</dt><dd><%= l(@registration.created_at, format: :short) rescue @registration.created_at %></dd>
+    <dt>IP</dt><dd><%= @registration.ip_address.presence || "—" %></dd>
+  </dl>
+</div>
+
+<% if @registration.error_message.present? %>
+  <div class="admin-card" style="border-color:#f0c9c9;background:#fff8f8;margin-top:1rem;">
+    <strong>Ошибка Fleet API</strong>
+    <p class="admin-muted"><%= @registration.error_message %></p>
+  </div>
+<% end %>
+
+<% if @registration.request_payload.present? %>
+  <h2>Запрос в Fleet API</h2>
+  <pre class="admin-pre"><%= JSON.pretty_generate(@registration.request_payload) %></pre>
+<% end %>
+
+<% if @registration.response_payload.present? %>
+  <h2>Ответ Fleet API</h2>
+  <pre class="admin-pre"><%= JSON.pretty_generate(@registration.response_payload) %></pre>
+<% end %>

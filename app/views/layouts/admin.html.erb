@@ -13,34 +13,64 @@
   <body class="admin-body">
     <div class="admin-shell">
       <aside class="admin-sidebar">
-        <a class="brand" href="<%= admin_root_path %>">Таксопарк Космо</a>
-        <nav>
-          <a href="<%= admin_root_path %>">Dashboard</a>
-          <a href="<%= admin_leads_path %>">Заявки</a>
-          <a href="<%= admin_pages_path %>">Страницы</a>
-          <a href="<%= admin_tariffs_path %>">Тарифы</a>
-          <a href="<%= admin_cities_path %>">Города</a>
-          <a href="<%= admin_city_courier_pages_path %>">Город × тип (legacy)</a>
-          <a href="<%= admin_courier_types_path %>">Типы (legacy)</a>
-          <a href="<%= admin_referral_links_path %>">Реферальные ссылки</a>
-          <a href="<%= admin_reviews_path %>">Отзывы</a>
-          <a href="<%= admin_faqs_path %>">FAQ</a>
-          <a href="<%= admin_seo_templates_path %>">SEO-шаблоны</a>
-          <a href="<%= admin_seo_path %>">SEO-диагностика</a>
-          <a href="<%= admin_redirects_path %>">Редиректы</a>
-          <a href="<%= admin_site_settings_path %>">Настройки</a>
-          <% if current_user&.super_admin? %>
-            <a href="<%= admin_users_path %>">Пользователи</a>
+        <a class="admin-brand" href="<%= admin_root_path %>">
+          <span class="admin-brand-mark">К</span>
+          <span class="admin-brand-copy">
+            <strong>Таксопарк Космо</strong>
+            <small>Панель управления</small>
+          </span>
+        </a>
+
+        <nav class="admin-nav" aria-label="Разделы админки">
+          <p class="admin-nav-title">Главное</p>
+          <a class="<%= admin_nav_active(admin_root_path) %>" href="<%= admin_root_path %>">Обзор</a>
+          <% if current_user&.can_manage_leads? %>
+            <a class="<%= admin_nav_active(admin_driver_registrations_path) %>" href="<%= admin_driver_registrations_path %>">Регистрации</a>
+            <a class="<%= admin_nav_active(admin_leads_path) %>" href="<%= admin_leads_path %>">Заявки</a>
           <% end %>
-          <a href="<%= root_path %>">На сайт</a>
-          <%= button_to "Выйти", destroy_user_session_path, method: :delete, class: "btn btn-secondary" %>
+
+          <p class="admin-nav-title">Контент</p>
+          <a class="<%= admin_nav_active(admin_pages_path) %>" href="<%= admin_pages_path %>">Страницы</a>
+          <a class="<%= admin_nav_active(admin_tariffs_path) %>" href="<%= admin_tariffs_path %>">Тарифы</a>
+          <a class="<%= admin_nav_active(admin_cities_path) %>" href="<%= admin_cities_path %>">Города</a>
+          <a class="<%= admin_nav_active(admin_reviews_path) %>" href="<%= admin_reviews_path %>">Отзывы</a>
+          <a class="<%= admin_nav_active(admin_faqs_path) %>" href="<%= admin_faqs_path %>">FAQ</a>
+          <a class="<%= admin_nav_active(admin_city_courier_pages_path, admin_courier_types_path) %>" href="<%= admin_city_courier_pages_path %>">Город × тип <span class="admin-nav-meta">legacy</span></a>
+
+          <p class="admin-nav-title">Маркетинг и SEO</p>
+          <a class="<%= admin_nav_active(admin_referral_links_path) %>" href="<%= admin_referral_links_path %>">Реферальные ссылки</a>
+          <a class="<%= admin_nav_active(admin_seo_templates_path) %>" href="<%= admin_seo_templates_path %>">SEO-шаблоны</a>
+          <a class="<%= admin_nav_active(admin_seo_path) %>" href="<%= admin_seo_path %>">SEO-диагностика</a>
+          <a class="<%= admin_nav_active(admin_redirects_path) %>" href="<%= admin_redirects_path %>">Редиректы</a>
+
+          <p class="admin-nav-title">Система</p>
+          <a class="<%= admin_nav_active(admin_site_settings_path) %>" href="<%= admin_site_settings_path %>">Настройки и ключи</a>
+          <% if current_user&.super_admin? %>
+            <a class="<%= admin_nav_active(admin_users_path) %>" href="<%= admin_users_path %>">Пользователи</a>
+          <% end %>
         </nav>
+
+        <div class="admin-sidebar-footer">
+          <a class="admin-site-link" href="<%= root_path %>" target="_blank" rel="noopener">Открыть сайт ↗</a>
+          <%= button_to "Выйти", destroy_user_session_path, method: :delete, class: "admin-logout" %>
+        </div>
       </aside>
-      <section class="admin-content">
-        <% if notice.present? %><div class="flash flash-notice"><%= notice %></div><% end %>
-        <% if alert.present? %><div class="flash flash-alert"><%= alert %></div><% end %>
-        <%= yield %>
-      </section>
+
+      <div class="admin-main">
+        <header class="admin-topbar">
+          <div class="admin-topbar-user">
+            <span class="admin-topbar-label">Вы вошли как</span>
+            <strong><%= current_user&.name.presence || current_user&.email %></strong>
+          </div>
+          <span class="admin-role"><%= current_user&.role %></span>
+        </header>
+
+        <main class="admin-content">
+          <% if notice.present? %><div class="flash flash-notice"><%= notice %></div><% end %>
+          <% if alert.present? %><div class="flash flash-alert"><%= alert %></div><% end %>
+          <%= yield %>
+        </main>
+      </div>
     </div>
   </body>
 </html>

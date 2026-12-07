@@ -2,8 +2,8 @@
   <div class="container">
     <div class="section-head">
       <p class="eyebrow">География</p>
-      <h1><%= seo_meta[:h1].presence || "Работа в Яндекс Такси в городах России" %></h1>
-      <p class="lead">Города с доступным подключением водителей на собственном автомобиле. Выберите свой — откроются условия и форма заявки.</p>
+      <h1><%= seo_meta[:h1].presence || "Работа в Яндекс Такси по всей России" %></h1>
+      <p class="lead">Работаем по всей России. В каталоге — города, где подключение особенно востребовано. Выберите свой — откроются условия и регистрация, а если города нет в списке, пройдите регистрацию через кнопку ниже.</p>
     </div>
 
     <div class="city-catalog-toolbar">
@@ -16,7 +16,7 @@
                data-city-filter-target="input"
                autocomplete="off">
       </label>
-      <a class="btn btn-primary" href="#lead-form">Оставить заявку</a>
+      <button type="button" class="btn btn-primary" data-action="click->registration-wizard#open">Зарегистрироваться</button>
     </div>
 
     <% @cities_by_region.each do |region, cities| %>
@@ -34,15 +34,11 @@
     <% end %>
 
     <% if @cities.blank? %>
-      <p class="muted">Сейчас нет опубликованных городов. Оставьте заявку — подскажем по подключению.</p>
+      <p class="muted">Сейчас нет опубликованных городов. Пройдите регистрацию — подскажем по подключению в вашем регионе.</p>
     <% end %>
   </div>
 </section>
 
-<section class="section section-soft" id="lead-form">
-  <div class="container form-wrap form-wrap-taxi form-wrap-yandex">
-    <%= render "shared/yandex_register_form",
-          heading: "Не нашли город?",
-          lead: "Заполните форму регистрации Яндекс — укажите город при подключении, и сервис подскажет доступность." %>
-  </div>
-</section>
+<%= render "shared/registration_cta",
+      heading: "Не нашли город?",
+      lead: "Пройдите регистрацию: укажите свой город, ФИО и телефон — мы подключим вас к Яндекс Такси в любом регионе России." %>
