@@ -43,6 +43,11 @@ ru:
     failure:
       unauthenticated: Войдите, чтобы продолжить
       invalid: Неверный email или пароль
+      already_authenticated: Вы уже вошли в систему
+      not_found_in_database: Неверный email или пароль
+      timeout: Сессия истекла, войдите снова
+      inactive: Ваш аккаунт ещё не активирован
+      locked: Ваш аккаунт заблокирован
   errors:
     messages:
       blank: не может быть пустым
