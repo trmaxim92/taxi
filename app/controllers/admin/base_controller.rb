@@ -9,11 +9,14 @@ module Admin
     private
 
     def admin_nav_active(*paths)
-      paths.each do |path|
-        return "is-active" if current_page?(path)
-        next if path == admin_root_path
+      current_path = request.path.chomp("/")
 
-        return "is-active" if request.path.start_with?("#{path}/")
+      paths.each do |path|
+        normalized = path.chomp("/")
+        return "is-active" if current_path == normalized
+        next if normalized == admin_root_path.chomp("/")
+
+        return "is-active" if current_path.start_with?("#{normalized}/")
       end
       nil
     end
