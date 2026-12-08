@@ -5,9 +5,12 @@
     <title>Админка — Таксопарк Космо</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="robots" content="noindex,nofollow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
-    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "admin", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
   <body class="admin-body">
@@ -59,8 +62,11 @@
       <div class="admin-main">
         <header class="admin-topbar">
           <div class="admin-topbar-user">
-            <span class="admin-topbar-label">Вы вошли как</span>
-            <strong><%= current_user&.name.presence || current_user&.email %></strong>
+            <span class="admin-avatar"><%= (current_user&.name.presence || current_user&.email).to_s[0].to_s.upcase %></span>
+            <span>
+              <span class="admin-topbar-label">Вы вошли как</span>
+              <strong><%= current_user&.name.presence || current_user&.email %></strong>
+            </span>
           </div>
           <span class="admin-role"><%= current_user&.role %></span>
         </header>

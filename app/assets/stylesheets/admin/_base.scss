@@ -1,0 +1,96 @@
+@use "tokens" as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body.admin-body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: $font-sans;
+  font-size: 15px;
+  line-height: 1.55;
+  color: $ink;
+  background:
+    radial-gradient(120% 60% at 100% 0%, rgba(190, 22, 35, 0.045), transparent 60%),
+    $surface;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.admin-body {
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin: 0 0 0.75rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 800;
+    color: $ink;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  h2 {
+    margin-top: 2rem;
+    font-size: 1.15rem;
+  }
+
+  h3 {
+    margin-top: 1.5rem;
+    font-size: 1rem;
+  }
+
+  p {
+    margin: 0 0 0.85rem;
+  }
+
+  a {
+    color: $accent;
+    text-decoration: none;
+    transition: color 0.15s $ease;
+
+    &:hover {
+      color: $accent-hover;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+  }
+
+  img {
+    max-width: 100%;
+    display: block;
+  }
+
+  code {
+    font-family: "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+    font-size: 0.82em;
+    background: rgba(15, 32, 41, 0.06);
+    border-radius: 6px;
+    padding: 0.1em 0.4em;
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px solid $line;
+    margin: 1.75rem 0;
+  }
+
+  ::selection {
+    background: rgba(190, 22, 35, 0.16);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(15, 32, 41, 0.22) transparent;
+  }
+}

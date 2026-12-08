@@ -1,0 +1,6 @@
+// Точка входа админки. Собирается dartsass-rails в app/assets/builds/admin.css
+@use "admin/base";
+@use "admin/shell";
+@use "admin/forms";
+@use "admin/components";
+@use "admin/responsive";

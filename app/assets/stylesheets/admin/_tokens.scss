@@ -1,0 +1,75 @@
+// —— Дизайн-токены админки ——
+
+$font-sans: "Manrope", -apple-system, "Segoe UI", Roboto, sans-serif;
+
+// Палитра
+$ink: #0f2029;
+$ink-soft: #334a57;
+$muted: #6b7f8b;
+$line: #e2e9ee;
+$line-strong: #d3dde4;
+$surface: #f3f6f8;
+$white: #ffffff;
+
+$navy-950: #08131a;
+$navy-900: #0b1a23;
+$navy-800: #10252f;
+$navy-700: #16323f;
+
+$accent: #be1623;
+$accent-hover: #a4121d;
+$accent-soft: #fcebed;
+
+$ok: #0d7a4d;
+$ok-soft: #e8f7ef;
+$warn: #96610a;
+$warn-soft: #fff4e2;
+$error: #a1121f;
+$error-soft: #fdecec;
+
+// Геометрия
+$radius-xs: 8px;
+$radius-sm: 10px;
+$radius: 14px;
+$radius-lg: 18px;
+$radius-xl: 22px;
+
+$sidebar-width: 276px;
+
+// Тени
+$shadow-xs: 0 1px 2px rgba(15, 32, 41, 0.06);
+$shadow-sm: 0 1px 2px rgba(15, 32, 41, 0.05), 0 8px 20px rgba(15, 32, 41, 0.05);
+$shadow-md: 0 16px 38px rgba(15, 32, 41, 0.09);
+$shadow-accent: 0 12px 26px rgba(190, 22, 35, 0.32);
+
+$ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+// —— Миксины ——
+
+@mixin card($padding: 1.35rem) {
+  background: $white;
+  border: 1px solid $line;
+  border-radius: $radius-lg;
+  padding: $padding;
+  box-shadow: $shadow-sm;
+}
+
+@mixin focus-ring($color: $accent) {
+  outline: none;
+  border-color: $color;
+  box-shadow: 0 0 0 3px rgba($color, 0.16);
+}
+
+@mixin label-caps {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $muted;
+}
+
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

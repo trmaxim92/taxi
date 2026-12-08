@@ -1,0 +1,3 @@
+# Compiled stylesheets for the asset pipeline (see config/initializers/dartsass.rb).
+/app/assets/builds/*
+!/app/assets/builds/.keep
